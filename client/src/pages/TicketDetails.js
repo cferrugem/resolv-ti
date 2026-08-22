@@ -10,9 +10,9 @@ import Button from '../components/ui/Button';
 function TicketDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { role, user: currentUser } = useAuth();
+  const { role } = useAuth();
   const { data: ticket, isLoading, isError } = useTicket(id);
-  const { data: comments = [], isLoading: isLoadingComments } = useTicketComments(id);
+  const { data: comments = [] } = useTicketComments(id);
   const { data: categories = [] } = useCategories();
   const { data: staff = [] } = useStaff();
   
